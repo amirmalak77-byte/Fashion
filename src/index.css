@@ -1,0 +1,11 @@
+body{
+    background-color: black;
+}
+.active{
+    background-color: darkgray !important;
+    border-radius: 25px !important;
+
+}
+.card{
+    width: fit-content;
+}

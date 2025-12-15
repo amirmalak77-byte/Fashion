@@ -1,0 +1,43 @@
+import axios from "axios";
+import React, { useState } from "react";
+import { useEffect } from "react";
+
+export default function Categories() {
+  const [myProducts, setMyProducts] = useState([]);
+  async function getProduct() {
+    try {
+      let { data } = await axios.get(
+        ` https://api.escuelajs.co/api/v1/categories`
+      );
+      console.log(data);
+      setMyProducts(data);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+  useEffect(() => {
+    getProduct();
+  }, []);
+
+  return (
+    <>
+      <h1 className="text-center bg-body-secondary py-2 mt-3">Categories</h1>
+      <div className="row">
+        {myProducts.length > 0 ? (
+          myProducts.map((obj) => {
+            return (
+              <div key={obj.id} className="col-lg-3 col-md-4 col-sm-5">
+                <div className="card my-2 p-3 text-center shadow rounded-3 bg-dark">
+                  <img className="w-100" src={obj.image} alt="" />
+                  <h5 className="text-white mt-4"> {obj.name} </h5>
+                </div>
+              </div>
+            );
+          })
+        ) : (
+          <span class="loader"></span>
+        )}
+      </div>
+    </>
+  );
+}
